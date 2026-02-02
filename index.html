@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Thesis Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text: #2c2c2c;
+            --text-light: #666;
+            --accent: #8b4513;
+            --bg: #faf8f5;
+            --paper: #fffef9;
+            --border: #e8e4dc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sukhumvit Set', 'Sarabun', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 18px;
+            line-height: 1.9;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar TOC */
+        .sidebar {
+            width: 280px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            background: var(--paper);
+            border-right: 1px solid var(--border);
+            padding: 50px 30px;
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            font-size: 13px;
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 10px 0;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 15px;
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav a:hover {
+            color: var(--accent);
+        }
+
+        .sidebar-nav .chapter-link {
+            color: var(--text);
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        .sidebar-nav .chapter-link:first-child {
+            margin-top: 0;
+        }
+
+        .sidebar-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Book Container */
+        .book {
+            flex: 1;
+            margin-left: 280px;
+            background: var(--paper);
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .sidebar {
+                display: none;
+            }
+            .book {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page {
+                padding: 40px 25px;
+            }
+            .cover {
+                padding: 60px 25px;
+            }
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+            .arch-row {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Cover */
+        .cover {
+            padding: 120px 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, #fffef9 0%, #f9f6f0 100%);
+        }
+
+        .cover-inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cover-ornament {
+            font-size: 24px;
+            color: var(--accent);
+            letter-spacing: 8px;
+            margin-bottom: 40px;
+        }
+
+        .cover h1 {
+            font-size: 32px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            color: var(--text);
+        }
+
+        .cover .thai-title {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .cover .subtitle {
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .cover-line {
+            width: 60px;
+            height: 1px;
+            background: var(--accent);
+            margin: 40px auto;
+        }
+
+        /* Page Content */
+        .page {
+            padding: 60px;
+        }
+
+        /* Chapter */
+        .chapter {
+            margin-bottom: 80px;
+            page-break-inside: avoid;
+        }
+
+        .chapter-number {
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .chapter-title {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Drop Cap */
+        .drop-cap::first-letter {
+            float: left;
+            font-size: 72px;
+            line-height: 0.8;
+            padding-right: 12px;
+            padding-top: 6px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .section h4 {
+            font-size: 17px;
+            font-weight: 500;
+            margin: 30px 0 15px 0;
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        /* Blockquote for Research Questions */
+        blockquote {
+            margin: 30px 0;
+            padding: 25px 30px;
+            border-left: 3px solid var(--accent);
+            background: rgba(139, 69, 19, 0.03);
+            font-style: italic;
+        }
+
+        blockquote strong {
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        blockquote .thai {
+            display: block;
+            margin-top: 12px;
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 40px 0;
+        }
+
+        .timeline-row {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline-row:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-period {
+            width: 100px;
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            font-size: 12px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-phase {
+            font-weight: 500;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 20px 0 20px 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Elegant List */
+        .elegant-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .elegant-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: baseline;
+        }
+
+        .elegant-list li:last-child {
+            border-bottom: none;
+        }
+
+        .elegant-list .marker {
+            color: var(--accent);
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 16px;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Architecture diagram */
+        .architecture {
+            margin: 40px 0;
+        }
+
+        .arch-layer {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .arch-box {
+            display: inline-block;
+            padding: 20px 40px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            min-width: 280px;
+        }
+
+        .arch-box.primary {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .arch-box h5 {
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .arch-box p {
+            font-size: 14px;
+            margin: 0;
+            text-align: center;
+        }
+
+        .arch-connector {
+            text-align: center;
+            color: var(--border);
+            font-size: 20px;
+            margin: 5px 0;
+        }
+
+        .arch-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .arch-row .arch-box {
+            min-width: 180px;
+            padding: 15px 25px;
+        }
+
+        /* Tree structure - now elegant nested lists */
+        .tree {
+            margin: 30px 0;
+            padding: 0;
+        }
+
+        .tree-group {
+            margin-bottom: 25px;
+        }
+
+        .tree-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .tree-title {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tree-title::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .tree-items {
+            list-style: none;
+            margin: 0;
+            padding-left: 28px;
+            border-left: 1px solid var(--border);
+        }
+
+        .tree-items li {
+            position: relative;
+            padding: 6px 0 6px 20px;
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .tree-items li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 12px;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .source-links {
+            list-style: none;
+            margin: 4px 0 0 0;
+            padding: 0;
+        }
+
+        .source-links li {
+            padding: 2px 0;
+            font-size: 13px;
+        }
+
+        .source-links li::before {
+            display: none;
+        }
+
+        .source-links a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent);
+            transition: all 0.2s ease;
+        }
+
+        .source-links a:hover {
+            color: #a0522d;
+            border-bottom-style: solid;
+        }
+
+        /* Thesis structure special styling */
+        .thesis-structure {
+            margin: 30px 0;
+        }
+
+        .thesis-chapter {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dotted var(--border);
+        }
+
+        .thesis-chapter:last-child {
+            border-bottom: none;
+        }
+
+        .thesis-chapter .name {
+            color: var(--text);
+        }
+
+        .thesis-chapter .pages {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Margin Notes */
+        .margin-note {
+            font-size: 14px;
+            color: var(--text-light);
+            font-style: italic;
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+        }
+
+        /* Contribution boxes */
+        .contribution {
+            margin: 25px 0;
+            padding: 20px 25px;
+            background: rgba(139, 69, 19, 0.03);
+        }
+
+        .contribution strong {
+            color: var(--accent);
+        }
+
+        /* Divider */
+        .divider {
+            text-align: center;
+            margin: 60px 0;
+            color: var(--accent);
+            letter-spacing: 8px;
+        }
+
+        /* Month boxes for visual timeline */
+        .month-visual {
+            display: flex;
+            gap: 6px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+
+        .month-box {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            font-size: 12px;
+            border: 1px solid var(--border);
+            color: var(--text-light);
+        }
+
+        .month-box.phase-1 { background: rgba(139, 69, 19, 0.1); color: var(--accent); }
+        .month-box.phase-2 { background: rgba(139, 69, 19, 0.2); color: var(--accent); }
+        .month-box.phase-3 { background: rgba(139, 69, 19, 0.35); color: #fff; }
+        .month-box.phase-4 { background: rgba(139, 69, 19, 0.5); color: #fff; }
+        .month-box.phase-5 { background: rgba(139, 69, 19, 0.7); color: #fff; }
+        .month-box.phase-6 { background: var(--accent); color: #fff; }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist li::before {
+            content: '○';
+            color: var(--accent);
+            margin-right: 15px;
+            font-size: 12px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+
+        /* Page number footer */
+        .page-footer {
+            text-align: center;
+            padding: 40px;
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            font-size: 11px;
+            color: var(--text-light);
+            letter-spacing: 2px;
+        }
+
+        /* Highlight */
+        .highlight {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Two column for small items */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .col-item h5 {
+            font-size: 14px;
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .col-item p {
+            font-size: 16px;
+            text-align: left;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            font-family: 'Sukhumvit Set', 'Sarabun', sans-serif;
+            font-size: 11px;
+            padding: 4px 12px;
+            background: var(--accent);
+            color: #fff;
+            margin: 3px;
+        }
+
+        /* Print styles */
+        @media print {
+            .book {
+                box-shadow: none;
+            }
+            .chapter {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+    <!-- Sidebar Table of Contents -->
+    <nav class="sidebar">
+        <div class="sidebar-title">สารบัญ</div>
+        <ul class="sidebar-nav">
+            <li><a href="#overview" class="chapter-link">บทนำ</a></li>
+            <li><a href="#questions">คำถามวิจัย</a></li>
+            <li><a href="#timeline">ไทม์ไลน์</a></li>
+            <li><a href="#phase1" class="chapter-link">บทที่ 1</a></li>
+            <li><a href="#phase1">ทบทวนวรรณกรรม</a></li>
+            <li><a href="#phase2" class="chapter-link">บทที่ 2</a></li>
+            <li><a href="#phase2">รวบรวมข้อมูล</a></li>
+            <li><a href="#phase3" class="chapter-link">บทที่ 3</a></li>
+            <li><a href="#phase3">พัฒนาระบบ</a></li>
+            <li><a href="#phase4" class="chapter-link">บทที่ 4</a></li>
+            <li><a href="#phase4">ประเมินผล</a></li>
+            <li><a href="#phase5" class="chapter-link">บทที่ 5</a></li>
+            <li><a href="#phase5">เขียนวิทยานิพนธ์</a></li>
+            <li><a href="#contributions" class="chapter-link">ผลงานวิจัย</a></li>
+            <li><a href="#thesis-structure" class="chapter-link">โครงสร้างวิทยานิพนธ์</a></li>
+            <li><a href="#thesis-ch1">บทที่ 1: บทนำ</a></li>
+            <li><a href="#thesis-ch2">บทที่ 2: วรรณกรรม</a></li>
+            <li><a href="#appendix" class="chapter-link">ภาคผนวก</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            วิทยานิพนธ์ปริญญาโท<br>
+            2568
+        </div>
+    </nav>
+
+    <div class="book">
+        <!-- Cover -->
+        <header class="cover">
+            <div class="cover-inner">
+                <div class="cover-ornament">❧</div>
+                <h1>ระบบค้นคืนข้อมูลกฎหมายอาญาไทยโดยใช้ PageIndex ร่วมกับ Knowledge Graph แบบเบา</h1>
+                <p class="thai-title">PageIndex with Lightweight Knowledge Graph<br>for Thai Criminal Law RAG System</p>
+                <div class="cover-line"></div>
+                <p class="subtitle">แผนวิทยานิพนธ์ปริญญาโท ระยะเวลา 1 ปี</p>
+            </div>
+        </header>
+
+        <main class="page">
+            <!-- Overview -->
+            <section id="overview" class="chapter">
+                <div class="chapter-number">บทนำ</div>
+                <h2 class="chapter-title">ภาพรวมโครงการ</h2>
+                <p class="drop-cap">วิทยานิพนธ์ปริญญาโทฉบับนี้มีเป้าหมายในการพัฒนาระบบผู้ช่วย AI สำหรับกฎหมายอาญาไทย โดยใช้สถาปัตยกรรมแบบไฮบริดที่ผสมผสาน PageIndex ซึ่งเป็นระบบค้นคืนเอกสารแบบต้นไม้ที่ได้รับแรงบันดาลใจจากการให้เหตุผลของ AlphaGo เข้ากับ Knowledge Graph แบบเบา เพื่อเพิ่มความแม่นยำในการค้นคืนและการสร้างคำตอบ</p>
+
+                <p>ระบบนี้จะให้บริการแก่นักกฎหมาย นักศึกษากฎหมาย และประชาชนทั่วไปที่ต้องการข้อมูลที่ถูกต้องเกี่ยวกับกฎหมายอาญาไทย พร้อมการอ้างอิงมาตราที่เหมาะสมและคำอธิบายที่ชัดเจน</p>
+
+                <div class="two-col">
+                    <div class="col-item">
+                        <h5>เป้าหมายหลัก</h5>
+                        <p>สร้างระบบ AI ที่สามารถตอบคำถามเกี่ยวกับกฎหมายอาญาไทยได้อย่างถูกต้อง พร้อมอ้างอิงมาตราที่เกี่ยวข้อง</p>
+                    </div>
+                    <div class="col-item">
+                        <h5>นวัตกรรม</h5>
+                        <p>เป็นงานแรกที่ผสมผสาน PageIndex กับ Knowledge Graph สำหรับการประยุกต์ใช้ในโดเมนกฎหมาย</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Research Questions -->
+            <section id="questions" class="chapter">
+                <div class="chapter-number">รากฐาน</div>
+                <h2 class="chapter-title">คำถามวิจัย</h2>
+
+                <blockquote>
+                    <strong>RQ1:</strong> PageIndex + Light KG มีประสิทธิภาพในการค้นคืนข้อมูลกฎหมายอาญาไทยดีกว่า PageIndex เพียงอย่างเดียวหรือไม่ อย่างไร?
+                </blockquote>
+
+                <blockquote>
+                    <strong>RQ2:</strong> ระบบที่พัฒนาขึ้นสามารถตอบคำถามกฎหมายอาญาได้ถูกต้องและอ้างอิงมาตราได้แม่นยำเพียงใด?
+                </blockquote>
+
+                <blockquote>
+                    <strong>RQ3:</strong> ผู้ใช้งาน (นักกฎหมาย, นักศึกษา, ประชาชน) มีความพึงพอใจต่อระบบอย่างไร?
+                </blockquote>
+            </section>
+
+            <!-- Timeline -->
+            <section id="timeline" class="chapter">
+                <div class="chapter-number">เส้นทาง</div>
+                <h2 class="chapter-title">ไทม์ไลน์ 1 ปี</h2>
+
+                <div class="month-visual">
+                    <div class="month-box phase-1">1</div>
+                    <div class="month-box phase-1">2</div>
+                    <div class="month-box phase-2">3</div>
+                    <div class="month-box phase-2">4</div>
+                    <div class="month-box phase-3">5</div>
+                    <div class="month-box phase-3">6</div>
+                    <div class="month-box phase-3">7</div>
+                    <div class="month-box phase-3">8</div>
+                    <div class="month-box phase-4">9</div>
+                    <div class="month-box phase-4">10</div>
+                    <div class="month-box phase-5">11</div>
+                    <div class="month-box phase-6">12</div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-row">
+                        <div class="timeline-period">เดือน 1–2</div>
+                        <div class="timeline-content">
+                            <span class="timeline-phase">ทบทวนวรรณกรรมและออกแบบงานวิจัย</span>
+                        </div>
+                    </div>
+                    <div class="timeline-row">
+                        <div class="timeline-period">เดือน 3–4</div>
+                        <div class="timeline-content">
+                            <span class="timeline-phase">รวบรวมและเตรียมข้อมูล</span>
+                        </div>
+                    </div>
+                    <div class="timeline-row">
+                        <div class="timeline-period">เดือน 5–8</div>
+                        <div class="timeline-content">
+                            <span class="timeline-phase">พัฒนาระบบ</span>
+                        </div>
+                    </div>
+                    <div class="timeline-row">
+                        <div class="timeline-period">เดือน 9–10</div>
+                        <div class="timeline-content">
+                            <span class="timeline-phase">ประเมินผล</span>
+                        </div>
+                    </div>
+                    <div class="timeline-row">
+                        <div class="timeline-period">เดือน 11–12</div>
+                        <div class="timeline-content">
+                            <span class="timeline-phase">เขียนวิทยานิพนธ์และสอบป้องกัน</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider">✦ ✦ ✦</div>
+
+            <!-- Phase 1 -->
+            <section id="phase1" class="chapter">
+                <div class="chapter-number">บทที่ 1</div>
+                <h2 class="chapter-title">ทบทวนวรรณกรรมและออกแบบงานวิจัย</h2>
+                <p class="margin-note">เดือน 1–2 · สัปดาห์ 1–8</p>
+
+                <p class="drop-cap">การเดินทางเริ่มต้นด้วยการสำรวจองค์ความรู้ที่มีอยู่อย่างละเอียด ระยะนี้เป็นการวางรากฐานทางทฤษฎีที่โครงการทั้งหมดจะถูกสร้างขึ้นมา</p>
+
+                <h3>เดือน 1: ทบทวนวรรณกรรม</h3>
+
+                <h4>สัปดาห์ 1–2: ระบบ RAG</h4>
+                <div class="tree">
+                    <div class="tree-group">
+                        <div class="tree-title">Traditional Vector RAG</div>
+                        <ul class="tree-items">
+                            <li>Embedding models (OpenAI, Sentence Transformers)
+                                <ul class="source-links">
+                                    <li><a href="https://dev.to/simplr_sh/comparing-popular-embedding-models-choosing-the-right-one-for-your-use-case-43p1" target="_blank">Comparing Popular Embedding Models — DEV Community</a></li>
+                                    <li><a href="https://python.plainenglish.io/openai-embeddings-vs-sentence-transformers-vs-cohere-vector-search-performance-3f47a04547aa" target="_blank">OpenAI vs Sentence Transformers vs Cohere Benchmark</a></li>
+                                    <li><a href="https://sbert.net/" target="_blank">Sentence Transformers Official Documentation</a></li>
+                                    <li><a href="https://www.pinecone.io/learn/series/nlp/sentence-embeddings/" target="_blank">Sentence Embeddings Guide — Pinecone</a></li>
+                                </ul>
+                            </li>
+                            <li>Vector databases (Pinecone, Weaviate, Chroma)
+                                <ul class="source-links">
+                                    <li><a href="https://aloa.co/ai/comparisons/vector-database-comparison/pinecone-vs-weaviate-vs-chroma" target="_blank">Pinecone vs Weaviate vs Chroma Comparison — Aloa</a></li>
+                                    <li><a href="https://liquidmetal.ai/casesAndBlogs/vector-comparison/" target="_blank">Vector Database Comparison: 6 DBs — LiquidMetal AI</a></li>
+                                    <li><a href="https://www.firecrawl.dev/blog/best-vector-databases-2025" target="_blank">Best Vector Databases in 2025 — Firecrawl</a></li>
+                                    <li><a href="https://www.howtobuysaas.com/blog/pinecone-vs-weaviate-vs-chroma/" target="_blank">Vector DBs for RAG: Pinecone vs Weaviate vs Chroma</a></li>
+                                </ul>
+                            </li>
+                            <li>Chunking strategies
+                                <ul class="source-links">
+                                    <li><a href="https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/" target="_blank">Best Chunking Strategy — NVIDIA Technical Blog</a></li>
+                                    <li><a href="https://masteringllm.medium.com/11-chunking-strategies-for-rag-simplified-visualized-df0dbec8e373" target="_blank">11 Chunking Strategies for RAG — Medium</a></li>
+                                    <li><a href="https://weaviate.io/blog/chunking-strategies-for-rag" target="_blank">Chunking Strategies for RAG — Weaviate</a></li>
+                                    <li><a href="https://community.databricks.com/t5/technical-blog/the-ultimate-guide-to-chunking-strategies-for-rag-applications/ba-p/113089" target="_blank">Ultimate Guide to Chunking — Databricks</a></li>
+                                    <li><a href="https://arxiv.org/html/2402.05131v3" target="_blank">Financial Report Chunking for RAG — arXiv</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <ul class="source-links" style="padding-left: 28px; margin-top: 8px;">
+                            <li><a href="https://www.edenai.co/post/the-2025-guide-to-retrieval-augmented-generation-rag" target="_blank">The 2025 Guide to RAG — Eden AI</a></li>
+                            <li><a href="https://langwatch.ai/blog/the-ultimate-rag-blueprint-everything-you-need-to-know-about-rag-in-2025-2026" target="_blank">The Ultimate RAG Blueprint 2025/2026 — LangWatch</a></li>
+                            <li><a href="https://www.pinecone.io/learn/retrieval-augmented-generation/" target="_blank">RAG Guide — Pinecone</a></li>
+                            <li><a href="https://www.coursera.org/learn/retrieval-augmented-generation-rag" target="_blank">RAG Course — Coursera / DeepLearning.AI</a></li>
+                        </ul>
+                    </div>
+                    <div class="tree-group">
+                        <div class="tree-title">Advanced RAG Techniques</div>
+                        <ul class="tree-items">
+                            <li>HyDE (Hypothetical Document Embeddings)
+                                <ul class="source-links">
+                                    <li><a href="https://arxiv.org/abs/2212.10496" target="_blank">Precise Zero-Shot Dense Retrieval without Relevance Labels — arXiv (Original Paper)</a></li>
+                                    <li><a href="https://zilliz.com/learn/improve-rag-and-information-retrieval-with-hyde-hypothetical-document-embeddings" target="_blank">Better RAG with HyDE — Zilliz Learn</a></li>
+                                    <li><a href="https://docs.haystack.deepset.ai/docs/hypothetical-document-embeddings-hyde" target="_blank">HyDE Documentation — Haystack</a></li>
+                                    <li><a href="https://medium.aiplanet.com/advanced-rag-improving-retrieval-using-hypothetical-document-embeddings-hyde-1421a8ec075a" target="_blank">Advanced RAG with HyDE — AI Planet</a></li>
+                                </ul>
+                            </li>
+                            <li>Self-RAG, CRAG (Corrective RAG)
+                                <ul class="source-links">
+                                    <li><a href="https://arxiv.org/abs/2310.11511" target="_blank">Self-RAG: Learning to Retrieve, Generate, and Critique — arXiv (ICLR 2024)</a></li>
+                                    <li><a href="https://selfrag.github.io/" target="_blank">Self-RAG Project Website</a></li>
+                                    <li><a href="https://github.com/AkariAsai/self-rag" target="_blank">Self-RAG Official Implementation — GitHub</a></li>
+                                    <li><a href="https://arxiv.org/abs/2401.15884" target="_blank">Corrective Retrieval Augmented Generation — arXiv (CRAG Paper)</a></li>
+                                    <li><a href="https://www.datacamp.com/tutorial/corrective-rag-crag" target="_blank">CRAG Implementation with LangGraph — DataCamp</a></li>
+                                    <li><a href="https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_crag/" target="_blank">Corrective RAG Tutorial — LangGraph</a></li>
+                                </ul>
+                            </li>
+                            <li>Graph RAG (Microsoft)
+                                <ul class="source-links">
+                                    <li><a href="https://arxiv.org/abs/2404.16130" target="_blank">From Local to Global: A Graph RAG Approach — arXiv (Original Paper)</a></li>
+                                    <li><a href="https://microsoft.github.io/graphrag/" target="_blank">GraphRAG Official Documentation — Microsoft</a></li>
+                                    <li><a href="https://github.com/microsoft/graphrag" target="_blank">GraphRAG Repository — GitHub</a></li>
+                                    <li><a href="https://www.datacamp.com/tutorial/graphrag" target="_blank">GraphRAG Tutorial — DataCamp</a></li>
+                                    <li><a href="https://weaviate.io/blog/graph-rag" target="_blank">Exploring RAG and GraphRAG — Weaviate</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tree-group">
+                        <div class="tree-title">PageIndex & Reasoning-based RAG</div>
+                        <ul class="tree-items">
+                            <li>Tree search algorithms
+                                <ul class="source-links">
+                                    <li><a href="https://github.com/VectifyAI/PageIndex" target="_blank">PageIndex: Vectorless Reasoning-based RAG — GitHub</a></li>
+                                    <li><a href="https://pageindex.ai/blog/pageindex-intro" target="_blank">PageIndex Introduction — Official Blog</a></li>
+                                    <li><a href="https://addrom.com/pageindex-tutorial-document-indexing-for-reasoning-based-rag/" target="_blank">PageIndex Tutorial: Document Indexing for Reasoning-based RAG</a></li>
+                                </ul>
+                            </li>
+                            <li>AlphaGo inspiration
+                                <ul class="source-links">
+                                    <li><a href="https://github.com/run-llama/llama_index/discussions/18360" target="_blank">RAG Without Vectors: Reasoning-Based Document Indexing — LlamaIndex Discussion</a></li>
+                                    <li><a href="https://news.ycombinator.com/item?id=43646858" target="_blank">PageIndex Discussion — Hacker News</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>สัปดาห์ 3–4: Legal AI และ Knowledge Graphs</h4>
+                <div class="tree">
+                    <div class="tree-group">
+                        <div class="tree-title">Legal NLP</div>
+                        <ul class="tree-items">
+                            <li>การทำความเข้าใจเอกสารกฎหมาย</li>
+                            <li>ความท้าทายของ NLP ภาษาไทย</li>
+                        </ul>
+                    </div>
+                    <div class="tree-group">
+                        <div class="tree-title">Knowledge Graphs ในโดเมนกฎหมาย</div>
+                        <ul class="tree-items">
+                            <li>Legal ontologies</li>
+                            <li>การแทนความรู้ของกฎหมาย</li>
+                        </ul>
+                    </div>
+                    <div class="tree-group">
+                        <div class="tree-title">งานวิจัย Thai Legal AI</div>
+                        <ul class="tree-items">
+                            <li>งานวิจัยที่เกี่ยวข้องในประเทศไทย</li>
+                            <li>ระบบที่มีอยู่</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>เอกสารแนะนำให้อ่าน</h4>
+                <table>
+                    <tr>
+                        <th>หมวดหมู่</th>
+                        <th>เอกสาร</th>
+                    </tr>
+                    <tr>
+                        <td>RAG พื้นฐาน</td>
+                        <td>Lewis et al., 2020</td>
+                    </tr>
+                    <tr>
+                        <td>Advanced RAG</td>
+                        <td>Self-RAG (Asai et al., 2023)</td>
+                    </tr>
+                    <tr>
+                        <td>Graph RAG</td>
+                        <td>Microsoft, 2024</td>
+                    </tr>
+                    <tr>
+                        <td>Legal AI</td>
+                        <td>LEGAL-BERT</td>
+                    </tr>
+                    <tr>
+                        <td>Thai NLP</td>
+                        <td>WangchanBERTa</td>
+                    </tr>
+                </table>
+
+                <h3>เดือน 2: ออกแบบงานวิจัย</h3>
+                <p>ออกแบบสถาปัตยกรรมระบบ กำหนดเมตริกการประเมิน สร้างระบบ Baseline และเตรียมข้อเสนอวิจัยสำหรับการสอบ</p>
+
+                <h4>ผลงานส่งมอบ</h4>
+                <ul class="checklist">
+                    <li>เอกสารทบทวนวรรณกรรม (15–20 หน้า)</li>
+                    <li>ข้อเสนอวิจัย</li>
+                    <li>แผนภาพสถาปัตยกรรมระบบ</li>
+                    <li>แผนการประเมินผล</li>
+                </ul>
+            </section>
+
+            <!-- Phase 2 -->
+            <section id="phase2" class="chapter">
+                <div class="chapter-number">บทที่ 2</div>
+                <h2 class="chapter-title">รวบรวมและเตรียมข้อมูล</h2>
+                <p class="margin-note">เดือน 3–4 · สัปดาห์ 9–16</p>
+
+                <p class="drop-cap">เมื่อรากฐานทางทฤษฎีพร้อมแล้ว ความสนใจจะเปลี่ยนไปสู่การรวบรวมและเตรียมวัตถุดิบ—เอกสารกฎหมายที่จะเป็นฐานความรู้ของระบบ</p>
+
+                <h3>แหล่งข้อมูลหลัก</h3>
+                <div class="tree">
+                    <div class="tree-group">
+                        <div class="tree-title">ประมวลกฎหมายอาญา (Criminal Code)</div>
+                        <ul class="tree-items">
+                            <li>มาตรา 1–398</li>
+                        </ul>
+                    </div>
+                    <div class="tree-group">
+                        <div class="tree-title">ประมวลกฎหมายวิธีพิจารณาความอาญา</div>
+                        <ul class="tree-items">
+                            <li>มาตรา 1–258</li>
+                        </ul>
+                    </div>
+                    <div class="tree-group">
+                        <div class="tree-title">Related Acts</div>
+                        <ul class="tree-items">
+                            <li>พ.ร.บ. ยาเสพติดให้โทษ (Narcotics Act)</li>
+                            <li>พ.ร.บ. อาวุธปืน (Firearms Act)</li>
+                            <li>พ.ร.บ. คอมพิวเตอร์ (Computer Crime Act)</li>
+                            <li>พ.ร.บ. ค้ามนุษย์ (Anti-Trafficking Act)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>แหล่งข้อมูลรอง</h3>
+                <p>คำพิพากษาศาลฎีกา — คัดเลือก 200–500 คำพิพากษาที่สำคัญ โดยเน้นความผิดที่พบบ่อย</p>
+
+                <h3>สร้างชุดข้อมูลทดสอบ</h3>
+                <p>สร้างคู่คำถาม-คำตอบ 200–300 คู่ ครอบคลุมหมวดหมู่ต่างๆ ได้แก่ การค้นหามาตรา, คำถามเกี่ยวกับความผิด, คำถามเกี่ยวกับโทษ, การให้เหตุผลหลายขั้นตอน และการค้นหาคำพิพากษา</p>
+
+                <h4>ผลงานส่งมอบ</h4>
+                <ul class="checklist">
+                    <li>เอกสารกฎหมายที่แปลงแล้ว (รูปแบบ JSON)</li>
+                    <li>ชุดข้อมูลทดสอบ (200–300 คู่ Q&A)</li>
+                    <li>เอกสารประกอบข้อมูล</li>
+                    <li>รายงานการตรวจสอบโดยผู้เชี่ยวชาญ</li>
+                </ul>
+            </section>
+
+            <!-- Phase 3 -->
+            <section id="phase3" class="chapter">
+                <div class="chapter-number">บทที่ 3</div>
+                <h2 class="chapter-title">พัฒนาระบบ</h2>
+                <p class="margin-note">เดือน 5–8 · สัปดาห์ 17–32</p>
+
+                <p class="drop-cap">หัวใจของวิทยานิพนธ์—สี่เดือนที่อุทิศให้กับการสร้างระบบที่จะพิสูจน์สมมติฐานการวิจัย แต่ละเดือนมุ่งเน้นไปที่ส่วนประกอบที่แตกต่างกัน ซึ่งรวมกันเป็นสถาปัตยกรรมที่สมบูรณ์</p>
+
+                <div class="two-col">
+                    <div class="col-item">
+                        <h5>เดือน 5</h5>
+                        <p>พัฒนา PageIndex — Tree builder และ Search engine รองรับภาษาไทย</p>
+                    </div>
+                    <div class="col-item">
+                        <h5>เดือน 6</h5>
+                        <p>พัฒนา Light KG — ออกแบบ Schema, สกัด Entity, บูรณาการ</p>
+                    </div>
+                    <div class="col-item">
+                        <h5>เดือน 7</h5>
+                        <p>Query Engine — จำแนกคำถาม, Hybrid retrieval, สร้างคำตอบ</p>
+                    </div>
+                    <div class="col-item">
+                        <h5>เดือน 8</h5>
+                        <p>API และ Interface — FastAPI backend, Next.js chat interface</p>
+                    </div>
+                </div>
+
+                <h3>สถาปัตยกรรมระบบ</h3>
+                <div class="architecture">
+                    <div class="arch-layer">
+                        <div class="arch-box primary">
+                            <h5>Frontend</h5>
+                            <p>Next.js — Chat · Citations · Viewer</p>
+                        </div>
+                    </div>
+                    <div class="arch-connector">↓</div>
+                    <div class="arch-layer">
+                        <div class="arch-box">
+                            <h5>Backend</h5>
+                            <p>FastAPI / NestJS — Router · Generator · Cache</p>
+                        </div>
+                    </div>
+                    <div class="arch-connector">↓</div>
+                    <div class="arch-row">
+                        <div class="arch-box">
+                            <h5>PageIndex</h5>
+                            <p>JSON Trees</p>
+                        </div>
+                        <div class="arch-box">
+                            <h5>Light KG</h5>
+                            <p>JSON / SQLite</p>
+                        </div>
+                        <div class="arch-box">
+                            <h5>LLM API</h5>
+                            <p>OpenAI</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>ผลงานส่งมอบ</h4>
+                <ul class="checklist">
+                    <li>ระบบ PageIndex ที่ใช้งานได้</li>
+                    <li>Light KG พร้อมข้อมูลกฎหมายอาญาไทย</li>
+                    <li>Hybrid query engine</li>
+                    <li>REST API</li>
+                    <li>Chat interface</li>
+                </ul>
+            </section>
+
+            <!-- Phase 4 -->
+            <section id="phase4" class="chapter">
+                <div class="chapter-number">บทที่ 4</div>
+                <h2 class="chapter-title">ประเมินผล</h2>
+                <p class="margin-note">เดือน 9–10 · สัปดาห์ 33–40</p>
+
+                <p class="drop-cap">ทุกสมมติฐานต้องได้รับการทดสอบ ระยะนี้ประเมินระบบอย่างเข้มงวดเทียบกับ Baseline ผ่านเมตริกอัตโนมัติและการประเมินโดยมนุษย์ เพื่อรวบรวมหลักฐานในการตอบคำถามวิจัย</p>
+
+                <h3>ระบบ Baseline</h3>
+                <ul class="elegant-list">
+                    <li><span class="marker">①</span> <strong>PageIndex เท่านั้น</strong> — ระบบเดียวกันแต่ไม่มี Knowledge Graph</li>
+                    <li><span class="marker">②</span> <strong>Traditional Vector RAG</strong> — Embedding + Vector store</li>
+                    <li><span class="marker">③</span> <strong>BM25 / Elasticsearch</strong> — การค้นหาด้วยคำสำคัญ</li>
+                </ul>
+
+                <h3>เมตริกการประเมิน</h3>
+                <div class="two-col">
+                    <div class="col-item">
+                        <h5>การค้นคืน</h5>
+                        <p>Precision@K, Recall@K, MRR, NDCG, Citation Accuracy</p>
+                    </div>
+                    <div class="col-item">
+                        <h5>คุณภาพคำตอบ</h5>
+                        <p>BLEU, ROUGE, BERTScore, Factual Correctness</p>
+                    </div>
+                </div>
+
+                <h3>ผลลัพธ์ที่คาดหวัง</h3>
+                <table>
+                    <tr>
+                        <th>เมตริก</th>
+                        <th>PageIndex</th>
+                        <th>+ Light KG</th>
+                        <th>Vector RAG</th>
+                    </tr>
+                    <tr>
+                        <td>Precision@1</td>
+                        <td>0.75</td>
+                        <td class="highlight">0.88</td>
+                        <td>0.65</td>
+                    </tr>
+                    <tr>
+                        <td>Citation Accuracy</td>
+                        <td>0.80</td>
+                        <td class="highlight">0.92</td>
+                        <td>0.70</td>
+                    </tr>
+                    <tr>
+                        <td>Response Time</td>
+                        <td>8.5s</td>
+                        <td class="highlight">3.2s</td>
+                        <td>2.1s</td>
+                    </tr>
+                    <tr>
+                        <td>ความพึงพอใจผู้ใช้</td>
+                        <td>3.8</td>
+                        <td class="highlight">4.3</td>
+                        <td>3.5</td>
+                    </tr>
+                </table>
+
+                <h3>การศึกษาผู้ใช้</h3>
+                <p>กลุ่มผู้เข้าร่วม 3 กลุ่ม: นักกฎหมาย (5–10 คน), นักศึกษากฎหมาย (10–15 คน), และประชาชนทั่วไป (10–15 คน) ประเมินผ่านการทดสอบตาม Task, แบบสอบถาม SUS และการสัมภาษณ์กึ่งโครงสร้าง</p>
+
+                <h4>ผลงานส่งมอบ</h4>
+                <ul class="checklist">
+                    <li>รายงานผลการประเมิน</li>
+                    <li>การวิเคราะห์ทางสถิติ</li>
+                    <li>ข้อมูลการศึกษาผู้ใช้</li>
+                    <li>กราฟและตารางเปรียบเทียบ</li>
+                </ul>
+            </section>
+
+            <!-- Phase 5 -->
+            <section id="phase5" class="chapter">
+                <div class="chapter-number">บทที่ 5</div>
+                <h2 class="chapter-title">เขียนวิทยานิพนธ์และสอบป้องกัน</h2>
+                <p class="margin-note">เดือน 10–12 · สัปดาห์ 39–48</p>
+
+                <p class="drop-cap">งานวิจัยทั้งหมดมาบรรจบที่วิทยานิพนธ์ฉบับเขียน—เอกสารที่ครอบคลุมซึ่งนำเสนอปัญหา วิธีการ ผลการค้นพบ และผลงานที่มีต่อสาขาวิชา การสอบป้องกันครั้งสุดท้ายถือเป็นจุดสิ้นสุดของการเดินทาง</p>
+
+                <h3>โครงสร้างวิทยานิพนธ์</h3>
+                <div class="thesis-structure">
+                    <div class="thesis-chapter">
+                        <span class="name">บทที่ 1: บทนำ</span>
+                        <span class="pages">5–8 หน้า</span>
+                    </div>
+                    <div class="thesis-chapter">
+                        <span class="name">บทที่ 2: ทบทวนวรรณกรรม</span>
+                        <span class="pages">20–30 หน้า</span>
+                    </div>
+                    <div class="thesis-chapter">
+                        <span class="name">บทที่ 3: วิธีการวิจัย</span>
+                        <span class="pages">25–35 หน้า</span>
+                    </div>
+                    <div class="thesis-chapter">
+                        <span class="name">บทที่ 4: การทดลองและผลลัพธ์</span>
+                        <span class="pages">20–30 หน้า</span>
+                    </div>
+                    <div class="thesis-chapter">
+                        <span class="name">บทที่ 5: สรุปผล</span>
+                        <span class="pages">5–8 หน้า</span>
+                    </div>
+                    <div class="thesis-chapter">
+                        <span class="name">บรรณานุกรม</span>
+                        <span class="pages">100+ รายการ</span>
+                    </div>
+                    <div class="thesis-chapter">
+                        <span class="name">ภาคผนวก</span>
+                        <span class="pages">A–D</span>
+                    </div>
+                </div>
+
+                <h4>ผลงานส่งมอบสุดท้าย</h4>
+                <ul class="checklist">
+                    <li>วิทยานิพนธ์ฉบับสมบูรณ์ (80–120 หน้า)</li>
+                    <li>สไลด์นำเสนอสอบป้องกัน (30–40 สไลด์)</li>
+                    <li>วิดีโอสาธิตระบบ</li>
+                    <li>Source code เผยแพร่บน GitHub</li>
+                </ul>
+            </section>
+
+            <div class="divider">✦ ✦ ✦</div>
+
+            <!-- Contributions -->
+            <section id="contributions" class="chapter">
+                <div class="chapter-number">ความสำคัญ</div>
+                <h2 class="chapter-title">ผลงานวิจัย</h2>
+
+                <div class="contribution">
+                    <strong>1. สถาปัตยกรรมไฮบริดใหม่</strong><br>
+                    เป็นงานแรกที่ผสมผสาน PageIndex กับ Light Knowledge Graph สำหรับการประยุกต์ใช้ในโดเมนกฎหมาย
+                </div>
+
+                <div class="contribution">
+                    <strong>2. ทรัพยากร Thai Legal AI</strong><br>
+                    ชุดข้อมูลประมวลกฎหมายอาญาไทยที่แปลงแล้ว, Legal Knowledge Graph schema, และชุดข้อมูลทดสอบ Q&A กฎหมายไทย
+                </div>
+
+                <div class="contribution">
+                    <strong>3. การประเมินเชิงประจักษ์</strong><br>
+                    การเปรียบเทียบอย่างครอบคลุมกับ Baseline และการศึกษาผู้ใช้กับผู้เชี่ยวชาญด้านกฎหมาย
+                </div>
+
+                <div class="contribution">
+                    <strong>4. ระบบที่ใช้งานได้จริง</strong><br>
+                    ต้นแบบที่ใช้งานได้สำหรับการช่วยเหลือด้านกฎหมายอาญาไทย
+                </div>
+            </section>
+
+            <!-- Thesis Structure -->
+            <section id="thesis-structure" class="chapter">
+                <div class="chapter-number">โครงสร้างวิทยานิพนธ์</div>
+                <h2 class="chapter-title">บทที่ 1: บทนำ</h2>
+
+                <div id="thesis-ch1" class="section">
+                    <h3>1.1 ที่มาและความสำคัญของปัญหา</h3>
+
+                    <p class="drop-cap">ปัจจุบันเทคโนโลยีปัญญาประดิษฐ์ (Artificial Intelligence: AI) มีการพัฒนาอย่างก้าวกระโดด โดยเฉพาะอย่างยิ่งโมเดลภาษาขนาดใหญ่ (Large Language Model: LLM) เช่น GPT-4 (OpenAI, 2023) และ Claude (Anthropic, 2024) ที่สามารถเข้าใจและสร้างข้อความภาษาธรรมชาติได้อย่างมีประสิทธิภาพ ส่งผลให้เกิดการนำ AI มาประยุกต์ใช้ในหลากหลายสาขา รวมถึงสาขากฎหมาย ซึ่งสอดคล้องกับรายงานของ Stanford Institute for Human-Centered Artificial Intelligence (HAI) ในปี 2024 ที่ระบุว่าการนำ AI มาใช้ในงานด้านกฎหมายเติบโตขึ้นกว่า 40% เมื่อเทียบกับปี 2022 ครอบคลุมทั้งการค้นหาข้อมูลกฎหมาย การวิเคราะห์สัญญา และการให้คำปรึกษาเบื้องต้น</p>
+
+                    <p>ในประเทศไทย ประมวลกฎหมายอาญาถือเป็นกฎหมายพื้นฐานที่มีความสำคัญอย่างยิ่งต่อระบบยุติธรรม ประกอบด้วยมาตราจำนวน 398 มาตรา ครอบคลุมฐานความผิดและบทลงโทษในหลากหลายประเภท ซึ่งมีความซับซ้อนและเชื่อมโยงระหว่างมาตราต่างๆ เป็นจำนวนมาก จากรายงานสถิติคดีของสำนักงานศาลยุติธรรมในปี 2566 พบว่ามีคดีอาญาเข้าสู่กระบวนการพิจารณามากกว่า 500,000 คดีต่อปี สะท้อนให้เห็นถึงความต้องการในการเข้าถึงข้อมูลกฎหมายอาญาของประชาชนทั่วไป ทนายความ และนักศึกษากฎหมาย อย่างไรก็ตาม การค้นหาข้อมูลกฎหมายอาญาในปัจจุบันยังคงมีข้อจำกัดหลายประการ ไม่ว่าจะเป็นการค้นหาด้วยคำสำคัญ (Keyword Search) ที่ไม่สามารถเข้าใจบริบทของคำถามได้ หรือการใช้ระบบฐานข้อมูลที่ต้องอาศัยความรู้เฉพาะทางในการสืบค้น ทำให้ประชาชนทั่วไปเข้าถึงข้อมูลกฎหมายได้ยาก</p>
+
+                    <p>เทคนิค Retrieval-Augmented Generation (RAG) เป็นแนวทางที่ได้รับความนิยมอย่างแพร่หลายในการนำ LLM มาใช้ร่วมกับแหล่งข้อมูลอ้างอิง โดย Lewis et al. (2020) ได้นำเสนอแนวคิดนี้เป็นครั้งแรก ซึ่งช่วยลดปัญหาการสร้างข้อมูลเท็จ (Hallucination) ของ LLM ได้อย่างมีประสิทธิภาพ อย่างไรก็ตาม ระบบ RAG แบบดั้งเดิมที่ใช้ Vector Search ยังคงมีข้อจำกัดในการจัดการกับเอกสารที่มีโครงสร้างซับซ้อน เช่น เอกสารกฎหมาย เนื่องจากการแบ่งเอกสารเป็นส่วนย่อย (Chunking) อาจทำให้สูญเสียบริบทและความสัมพันธ์ระหว่างมาตรา ซึ่งสอดคล้องกับงานวิจัยของ Barnett et al. (2024) ที่พบว่าระบบ RAG แบบดั้งเดิมมีความแม่นยำในการตอบคำถามที่ต้องอาศัยข้อมูลจากหลายส่วนของเอกสาร (Multi-hop Questions) เพียง 45-55% เท่านั้น</p>
+
+                    <p>PageIndex เป็นเทคนิคการค้นคืนข้อมูลแบบใหม่ที่ใช้โครงสร้างต้นไม้ (Tree Structure) ร่วมกับ LLM ในการนำทาง (Navigate) ไปยังข้อมูลที่ต้องการ โดยได้รับแรงบันดาลใจจากอัลกอริทึมการค้นหาแบบต้นไม้ของ AlphaGo (Silver et al., 2016) ซึ่ง PageIndex สามารถจัดการกับเอกสารที่มีโครงสร้างลำดับชั้น (Hierarchical Structure) ได้ดีกว่า Vector Search อย่างไรก็ตาม PageIndex ยังคงมีข้อจำกัดในการจัดการกับคำถามที่ต้องอาศัยความสัมพันธ์ระหว่างเอนทิตี (Entity) ต่างๆ เช่น ความสัมพันธ์ระหว่างฐานความผิดกับบทลงโทษ หรือความเชื่อมโยงระหว่างมาตราที่เกี่ยวข้อง ในขณะที่ Knowledge Graph (KG) เป็นโครงสร้างข้อมูลที่สามารถแสดงความสัมพันธ์ระหว่างเอนทิตีได้อย่างชัดเจน ซึ่ง Microsoft (2024) ได้นำเสนอแนวคิด Graph RAG ที่ผสมผสาน Knowledge Graph เข้ากับระบบ RAG และแสดงให้เห็นว่าสามารถปรับปรุงคุณภาพของคำตอบได้อย่างมีนัยสำคัญ</p>
+
+                    <p>ด้วยเหตุผลดังกล่าว ผู้วิจัยจึงมีความสนใจในการพัฒนาระบบค้นคืนข้อมูลกฎหมายอาญาไทยโดยใช้ PageIndex ร่วมกับ Knowledge Graph แบบเบา (Light Knowledge Graph) เพื่อผสมผสานจุดเด่นของทั้งสองเทคนิคเข้าด้วยกัน กล่าวคือ ใช้ PageIndex ในการนำทางโครงสร้างเอกสารกฎหมายที่มีลำดับชั้น และใช้ Light Knowledge Graph ในการจัดเก็บและค้นคืนความสัมพันธ์ระหว่างมาตรา ฐานความผิด และบทลงโทษ โดยระบบที่พัฒนาขึ้นจะสามารถตอบคำถามเกี่ยวกับกฎหมายอาญาไทยได้อย่างถูกต้อง พร้อมอ้างอิงมาตราที่เกี่ยวข้อง ซึ่งจะเป็นประโยชน์ต่อนักกฎหมาย นักศึกษากฎหมาย และประชาชนทั่วไปในการเข้าถึงข้อมูลกฎหมายอาญาได้สะดวกและแม่นยำยิ่งขึ้น</p>
+
+                    <h3>1.2 วัตถุประสงค์ของการวิจัย</h3>
+                    <p>1.2.1 เพื่อพัฒนาระบบค้นคืนข้อมูลกฎหมายอาญาไทยโดยใช้ PageIndex ร่วมกับ Light Knowledge Graph สำหรับการสร้างคำตอบด้วย AI (Retrieval-Augmented Generation)</p>
+                    <p>1.2.2 เพื่อเปรียบเทียบประสิทธิภาพของระบบที่พัฒนาขึ้นกับระบบ Baseline ได้แก่ PageIndex เพียงอย่างเดียว, Traditional Vector RAG และ BM25 ในด้านความแม่นยำของการค้นคืน คุณภาพของคำตอบ และประสิทธิภาพด้านเวลาและต้นทุน</p>
+                    <p>1.2.3 เพื่อประเมินความพึงพอใจของผู้ใช้งาน ได้แก่ นักกฎหมาย นักศึกษากฎหมาย และประชาชนทั่วไป ที่มีต่อระบบที่พัฒนาขึ้น</p>
+
+                    <h3>1.3 ขอบเขตงานวิจัย</h3>
+                    <p>1.3.1 งานวิจัยนี้ใช้ข้อมูลจากประมวลกฎหมายอาญา (มาตรา 1–398), ประมวลกฎหมายวิธีพิจารณาความอาญา (มาตรา 1–258) และพระราชบัญญัติที่เกี่ยวข้อง 3–5 ฉบับ ได้แก่ พ.ร.บ. ยาเสพติดให้โทษ, พ.ร.บ. อาวุธปืน, พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ และ พ.ร.บ. ป้องกันและปราบปรามการค้ามนุษย์ โดยอ้างอิงจากแหล่งข้อมูลของสำนักงานคณะกรรมการกฤษฎีกา</p>
+                    <p>1.3.2 งานวิจัยนี้พัฒนาระบบต้นแบบ (Prototype) ในรูปแบบ Web Application ที่ประกอบด้วย Backend API (FastAPI) และ Frontend Interface (Next.js) สำหรับการสนทนาถาม-ตอบเกี่ยวกับกฎหมายอาญาไทย</p>
+                    <p>1.3.3 งานวิจัยนี้ทำการประเมินผลโดยใช้ชุดข้อมูลทดสอบจำนวน 200–300 คู่คำถาม-คำตอบ ที่ผ่านการตรวจสอบความถูกต้องโดยผู้เชี่ยวชาญด้านกฎหมาย ร่วมกับการศึกษาผู้ใช้ (User Study) จำนวน 25–40 คน</p>
+                    <p>1.3.4 ระบบที่พัฒนาขึ้นเป็นเพียงเครื่องมือช่วยค้นหาข้อมูลกฎหมายเบื้องต้นเท่านั้น ไม่สามารถใช้แทนการให้คำปรึกษาทางกฎหมายจากทนายความหรือผู้เชี่ยวชาญได้</p>
+
+                    <h3>1.4 ประโยชน์ที่คาดว่าจะได้รับ</h3>
+                    <p>1.4.1 เพื่อที่จะได้ระบบต้นแบบสำหรับค้นหาและตอบคำถามกฎหมายอาญาไทยด้วย AI ที่มีความแม่นยำในการอ้างอิงมาตราและให้คำตอบที่ถูกต้อง</p>
+                    <p>1.4.2 เพื่อที่จะได้องค์ความรู้เกี่ยวกับการประยุกต์ใช้ PageIndex ร่วมกับ Light Knowledge Graph ในโดเมนกฎหมายไทย ซึ่งเป็นสถาปัตยกรรมแบบไฮบริดที่ยังไม่เคยมีงานวิจัยใดนำเสนอมาก่อน</p>
+                    <p>1.4.3 เพื่อที่จะได้ชุดข้อมูลทดสอบ (Test Dataset) และ Knowledge Graph Schema สำหรับกฎหมายอาญาไทย ซึ่งสามารถนำไปใช้เป็นทรัพยากรสำหรับงานวิจัยด้าน Legal AI ในภาษาไทยต่อไปในอนาคต</p>
+                    <p>1.4.4 เพื่อที่จะทำให้ประชาชนทั่วไป นักศึกษากฎหมาย และนักกฎหมาย สามารถเข้าถึงข้อมูลกฎหมายอาญาได้สะดวกและรวดเร็วยิ่งขึ้นผ่านระบบสนทนาอัจฉริยะ</p>
+                </div>
+            </section>
+
+            <!-- Thesis Chapter 2 -->
+            <section id="thesis-ch2" class="chapter">
+                <div class="chapter-number">โครงสร้างวิทยานิพนธ์</div>
+                <h2 class="chapter-title">บทที่ 2: วรรณกรรมและงานวิจัยที่เกี่ยวข้อง</h2>
+
+                <div class="section">
+                    <h3>2.1 Retrieval-Augmented Generation (RAG)</h3>
+
+                    <h4>2.1.1 แนวคิดพื้นฐานของ RAG</h4>
+                    <p>Retrieval-Augmented Generation (RAG) เป็นเทคนิคที่ถูกนำเสนอโดย Lewis et al. (2020) ในงานวิจัยเรื่อง "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" ซึ่งเป็นแนวทางในการแก้ปัญหาข้อจำกัดของโมเดลภาษาขนาดใหญ่ (Large Language Model: LLM) ที่มักสร้างข้อมูลที่ไม่ถูกต้องหรือที่เรียกว่า Hallucination โดยหลักการของ RAG คือการนำข้อมูลจากแหล่งความรู้ภายนอก (External Knowledge Source) มาเสริมให้กับ LLM ในขั้นตอนการสร้างคำตอบ ทำให้คำตอบที่ได้มีความถูกต้องและสามารถตรวจสอบแหล่งอ้างอิงได้ กระบวนการทำงานของ RAG ประกอบด้วย 3 ขั้นตอนหลัก ได้แก่ (1) การรับคำถามจากผู้ใช้ (Query) (2) การค้นคืนเอกสารที่เกี่ยวข้องจากฐานข้อมูล (Retrieval) และ (3) การนำเอกสารที่ค้นคืนได้มาประกอบกับคำถามเพื่อให้ LLM สร้างคำตอบ (Generation)</p>
+
+                    <h4>2.1.2 RAG แบบดั้งเดิม (Traditional Vector RAG)</h4>
+                    <p>ระบบ RAG แบบดั้งเดิมใช้เทคนิค Vector Search เป็นหลักในขั้นตอนการค้นคืนข้อมูล โดยมีองค์ประกอบสำคัญ 3 ส่วน ได้แก่ (1) Embedding Model ซึ่งทำหน้าที่แปลงข้อความเป็นเวกเตอร์ตัวเลข เช่น OpenAI Embeddings (Neelakantan et al., 2022) และ Sentence Transformers (Reimers &amp; Gurevych, 2019) (2) Vector Database เช่น Pinecone, Weaviate, Chroma และ FAISS (Johnson et al., 2019) และ (3) Chunking Strategy ซึ่งเป็นวิธีการแบ่งเอกสารขนาดใหญ่ให้เป็นส่วนย่อย อย่างไรก็ตาม ระบบ RAG แบบดั้งเดิมมีข้อจำกัดสำคัญหลายประการ ได้แก่ การสูญเสียบริบทจากการแบ่งเอกสาร (Context Loss) ความไม่แม่นยำในการค้นคืนเมื่อคำถามมีความซับซ้อน และไม่สามารถจัดการกับความสัมพันธ์ระหว่างส่วนต่างๆ ของเอกสารได้ดี</p>
+
+                    <h4>2.1.3 เทคนิค RAG ขั้นสูง (Advanced RAG Techniques)</h4>
+                    <p>เพื่อแก้ไขข้อจำกัดของ RAG แบบดั้งเดิม นักวิจัยได้พัฒนาเทคนิค RAG ขั้นสูงหลายแนวทาง ได้แก่ HyDE (Hypothetical Document Embeddings) ที่นำเสนอโดย Gao et al. (2023) ซึ่งใช้ LLM สร้างเอกสารสมมติจากคำถามก่อนนำไปค้นหา Self-RAG ที่นำเสนอโดย Asai et al. (2023) ซึ่งให้ LLM ประเมินตนเองว่าต้องการค้นคืนข้อมูลเพิ่มเติมหรือไม่ CRAG (Corrective RAG) ที่นำเสนอโดย Yan et al. (2024) ซึ่งเพิ่มขั้นตอนการตรวจสอบและแก้ไขเอกสารที่ค้นคืนได้ นอกจากนี้ยังมีเทคนิค Agentic RAG ที่ใช้ AI Agent ในการวางแผนและดำเนินการค้นคืนข้อมูลแบบหลายขั้นตอน (Multi-step Retrieval)</p>
+                </div>
+
+                <div class="section">
+                    <h3>2.2 PageIndex และการค้นคืนข้อมูลแบบ Tree-based</h3>
+
+                    <h4>2.2.1 แนวคิดของ PageIndex</h4>
+                    <p>PageIndex เป็นเทคนิคการค้นคืนข้อมูลที่พัฒนาโดย Vectify AI ซึ่งใช้แนวทางที่แตกต่างจาก Vector Search โดยสิ้นเชิง แทนที่จะแปลงเอกสารเป็นเวกเตอร์และค้นหาด้วยความคล้ายคลึง (Similarity Search) PageIndex จะสร้างโครงสร้างต้นไม้ (Tree Structure) จากเอกสาร โดยแต่ละโหนด (Node) จะมีข้อมูลสรุป (Summary) ของเนื้อหาในส่วนย่อยที่อยู่ภายใต้โหนดนั้น จากนั้นเมื่อได้รับคำถาม ระบบจะใช้ LLM ในการนำทาง (Navigate) จากโหนดรากลงไปยังโหนดใบ (Leaf Node) ที่มีข้อมูลที่ตรงกับคำถามมากที่สุด ซึ่งกระบวนการนี้คล้ายกับการที่มนุษย์เปิดสารบัญของหนังสือเพื่อค้นหาหัวข้อที่ต้องการ</p>
+
+                    <h4>2.2.2 อัลกอริทึมการค้นหาแบบต้นไม้</h4>
+                    <p>อัลกอริทึมการค้นหาของ PageIndex ได้รับแรงบันดาลใจจาก Monte Carlo Tree Search (MCTS) ที่ใช้ใน AlphaGo (Silver et al., 2016) โดย MCTS เป็นอัลกอริทึมที่ใช้การสำรวจ (Exploration) และการใช้ประโยชน์ (Exploitation) อย่างสมดุลในการค้นหาเส้นทางที่ดีที่สุดในโครงสร้างต้นไม้ เมื่อนำมาประยุกต์ใช้กับ PageIndex อัลกอริทึมจะทำงานดังนี้ (1) เริ่มต้นที่โหนดราก (Root Node) (2) LLM ประเมินโหนดลูกแต่ละโหนดว่ามีความเกี่ยวข้องมากน้อยเพียงใด (3) เลือกโหนดที่เกี่ยวข้องมากที่สุดและลงลึกไปยังระดับถัดไป (4) ทำซ้ำจนถึงโหนดใบที่มีเนื้อหาจริง</p>
+
+                    <h4>2.2.3 ข้อดีและข้อจำกัดของ PageIndex</h4>
+                    <p>PageIndex มีข้อดีหลายประการ ได้แก่ (1) รักษาโครงสร้างลำดับชั้นของเอกสารได้ ซึ่งเหมาะสมอย่างยิ่งกับเอกสารกฎหมายที่มีการจัดหมวดหมู่เป็นภาค หมวด และมาตรา (2) ไม่มีปัญหาเรื่องการสูญเสียบริบทจากการแบ่งเอกสาร (3) สามารถอธิบายเส้นทางการค้นหา (Reasoning Path) ได้ อย่างไรก็ตาม PageIndex ยังมีข้อจำกัด ได้แก่ (1) ต้องเรียกใช้ LLM หลายครั้งในการนำทางแต่ละระดับ ทำให้มีต้นทุนสูงกว่า (2) ไม่สามารถจัดการกับความสัมพันธ์ข้ามสาขา (Cross-branch Relationships) ได้ดี (3) ไม่มีข้อมูลเชิงความสัมพันธ์ (Relational Information) ระหว่างเอนทิตี</p>
+                </div>
+
+                <div class="section">
+                    <h3>2.3 Knowledge Graph (KG)</h3>
+
+                    <h4>2.3.1 แนวคิดพื้นฐานของ Knowledge Graph</h4>
+                    <p>Knowledge Graph (KG) เป็นโครงสร้างข้อมูลที่ใช้แสดงความสัมพันธ์ระหว่างเอนทิตี (Entity) ในรูปแบบกราฟ โดย Hogan et al. (2021) ได้ให้คำนิยามว่าเป็นกราฟที่ประกอบด้วยโหนด (Node) ซึ่งแทนเอนทิตี และเส้นเชื่อม (Edge) ซึ่งแทนความสัมพันธ์ (Relation) โดยข้อมูลถูกจัดเก็บในรูปแบบ Triple คือ (Subject, Predicate, Object) เช่น (มาตรา 334, กำหนดความผิดฐาน, ลักทรัพย์) หรือ (ลักทรัพย์, มีโทษ, จำคุกไม่เกิน 3 ปี) ตัวอย่างที่สำคัญ ได้แก่ Google Knowledge Graph, Wikidata และ ConceptNet</p>
+
+                    <h4>2.3.2 Graph RAG</h4>
+                    <p>Microsoft (2024) ได้นำเสนอแนวคิด Graph RAG ในงานวิจัยเรื่อง "From Local to Global: A Graph RAG Approach to Query-Focused Summarization" ซึ่งเป็นการผสมผสาน Knowledge Graph เข้ากับระบบ RAG โดยการสร้าง Knowledge Graph จากเอกสาร จากนั้นใช้อัลกอริทึม Community Detection เพื่อจัดกลุ่มเอนทิตีที่เกี่ยวข้องกัน ผลการทดลองแสดงให้เห็นว่า Graph RAG สามารถตอบคำถามที่ต้องการข้อมูลภาพรวม (Global Questions) ได้ดีกว่า RAG แบบดั้งเดิมอย่างมีนัยสำคัญ อย่างไรก็ตาม Graph RAG มีข้อจำกัดคือต้องใช้ทรัพยากรในการสร้าง Knowledge Graph จำนวนมาก</p>
+
+                    <h4>2.3.3 Light Knowledge Graph</h4>
+                    <p>Light Knowledge Graph เป็นแนวทางการสร้าง Knowledge Graph แบบเรียบง่ายที่มุ่งเน้นความเป็นไปได้ในทางปฏิบัติ (Practicality) โดยลดความซับซ้อนของ Schema และใช้รูปแบบการจัดเก็บที่เรียบง่าย เช่น JSON หรือ SQLite แทนการใช้ระบบฐานข้อมูลกราฟขนาดใหญ่ แนวทางนี้เหมาะสมสำหรับโดเมนเฉพาะทางที่มีขอบเขตของเอนทิตีและความสัมพันธ์ที่ชัดเจน เช่น โดเมนกฎหมาย ซึ่งเอนทิตีหลัก ได้แก่ มาตรา (Section) ฐานความผิด (Offense) บทลงโทษ (Penalty) และเงื่อนไข (Condition)</p>
+                </div>
+
+                <div class="section">
+                    <h3>2.4 ระบบ AI ด้านกฎหมาย (Legal AI)</h3>
+
+                    <h4>2.4.1 Legal NLP</h4>
+                    <p>การประมวลผลภาษาธรรมชาติด้านกฎหมาย (Legal NLP) เป็นสาขาย่อยของ NLP ที่มุ่งเน้นการวิเคราะห์และทำความเข้าใจเอกสารกฎหมาย ซึ่งมีความท้าทายเฉพาะตัว ได้แก่ ภาษากฎหมายมีความเป็นทางการสูง ประโยคมักมีความยาวและซับซ้อน และมีการอ้างอิงข้ามเอกสารเป็นจำนวนมาก งานวิจัยที่สำคัญ ได้แก่ LEGAL-BERT (Chalkidis et al., 2020) ซึ่งเป็นโมเดลภาษาที่ถูก Pre-train ด้วยเอกสารกฎหมายโดยเฉพาะ และงานวิจัยด้าน Legal Question Answering (Zhong et al., 2020)</p>
+
+                    <h4>2.4.2 Knowledge Graph ในโดเมนกฎหมาย</h4>
+                    <p>การนำ Knowledge Graph มาประยุกต์ใช้ในโดเมนกฎหมายได้รับความสนใจเพิ่มขึ้น โดยมีงานวิจัยที่สำคัญ ได้แก่ LKIF (Legal Knowledge Interchange Format) ที่นำเสนอโดย Hoekstra et al. (2007) ซึ่งกำหนดโครงสร้างมาตรฐานสำหรับการแลกเปลี่ยนความรู้ทางกฎหมาย Case Law Knowledge Graph ที่สร้างกราฟความรู้จากคำพิพากษา และ Statute Knowledge Representation ที่มุ่งเน้นการแสดงความรู้จากตัวบทกฎหมายในรูปแบบ Knowledge Graph</p>
+
+                    <h4>2.4.3 Thai NLP และความท้าทาย</h4>
+                    <p>การประมวลผลภาษาธรรมชาติภาษาไทย (Thai NLP) มีความท้าทายเฉพาะตัว ได้แก่ (1) การตัดคำ (Word Segmentation) เนื่องจากภาษาไทยไม่มีช่องว่างระหว่างคำ (2) ความกำกวมของคำ (Ambiguity) (3) ทรัพยากร NLP ที่มีจำกัดเมื่อเทียบกับภาษาอังกฤษ งานวิจัยที่สำคัญ ได้แก่ WangchanBERTa (Lowphansirikul et al., 2021) และ PyThaiNLP สำหรับ Thai NLP ในโดเมนกฎหมาย ยังมีงานวิจัยค่อนข้างจำกัด โดยส่วนใหญ่เน้นไปที่การจำแนกประเภทเอกสารกฎหมายและการสกัดข้อมูลจากคำพิพากษา</p>
+
+                    <h4>2.4.4 งานวิจัย Thai Legal AI ที่เกี่ยวข้อง</h4>
+                    <p>งานวิจัยด้าน Legal AI ในประเทศไทยยังมีจำนวนจำกัดเมื่อเทียบกับต่างประเทศ อย่างไรก็ตามมีงานวิจัยที่เกี่ยวข้อง ได้แก่ ระบบค้นหากฎหมายภาษาไทยที่ใช้ Keyword Search และ Full-text Search ระบบจำแนกประเภทคำพิพากษาศาลฎีกาที่ใช้ Machine Learning และงานวิจัยด้านการสกัดข้อมูลจากเอกสารกฎหมายไทย อย่างไรก็ตาม ยังไม่มีงานวิจัยใดที่นำเสนอระบบถาม-ตอบกฎหมายอาญาไทยที่ใช้เทคนิค RAG ร่วมกับ Knowledge Graph หรือ PageIndex ซึ่งเป็นช่องว่างที่งานวิจัยนี้มุ่งเติมเต็ม</p>
+                </div>
+
+                <div class="section">
+                    <h3>2.5 สรุปและช่องว่างของงานวิจัย (Research Gap)</h3>
+
+                    <p>จากการทบทวนวรรณกรรมและงานวิจัยที่เกี่ยวข้อง สามารถสรุปช่องว่างของงานวิจัยได้ดังนี้ (1) ระบบ RAG แบบดั้งเดิมที่ใช้ Vector Search มีข้อจำกัดในการจัดการกับเอกสารกฎหมายที่มีโครงสร้างซับซ้อน (2) PageIndex สามารถรักษาโครงสร้างของเอกสารได้ดี แต่ขาดความสามารถในการจัดการความสัมพันธ์ระหว่างเอนทิตี (3) Knowledge Graph สามารถจัดเก็บความสัมพันธ์ได้ดี แต่ยังไม่มีการนำมาผสมผสานกับ PageIndex สำหรับโดเมนกฎหมาย (4) งานวิจัยด้าน Thai Legal AI ยังมีจำนวนจำกัด</p>
+
+                    <p>ดังนั้นงานวิจัยนี้จึงนำเสนอสถาปัตยกรรมแบบไฮบริดที่ผสมผสาน PageIndex เข้ากับ Light Knowledge Graph เพื่อใช้ประโยชน์จากจุดเด่นของทั้งสองเทคนิค ซึ่งเป็นแนวทางที่ยังไม่เคยมีงานวิจัยใดนำเสนอมาก่อน</p>
+
+                    <h4>ตารางเปรียบเทียบงานวิจัยที่เกี่ยวข้อง</h4>
+                    <table>
+                        <tr>
+                            <th>งานวิจัย</th>
+                            <th>เทคนิค</th>
+                            <th>โดเมน</th>
+                            <th>ภาษา</th>
+                            <th>KG</th>
+                            <th>PageIndex</th>
+                        </tr>
+                        <tr>
+                            <td>Lewis et al. (2020)</td>
+                            <td>RAG</td>
+                            <td>ทั่วไป</td>
+                            <td>อังกฤษ</td>
+                            <td>✗</td>
+                            <td>✗</td>
+                        </tr>
+                        <tr>
+                            <td>Asai et al. (2023)</td>
+                            <td>Self-RAG</td>
+                            <td>ทั่วไป</td>
+                            <td>อังกฤษ</td>
+                            <td>✗</td>
+                            <td>✗</td>
+                        </tr>
+                        <tr>
+                            <td>Microsoft (2024)</td>
+                            <td>Graph RAG</td>
+                            <td>ทั่วไป</td>
+                            <td>อังกฤษ</td>
+                            <td>✓</td>
+                            <td>✗</td>
+                        </tr>
+                        <tr>
+                            <td>Chalkidis et al. (2020)</td>
+                            <td>LEGAL-BERT</td>
+                            <td>กฎหมาย</td>
+                            <td>อังกฤษ</td>
+                            <td>✗</td>
+                            <td>✗</td>
+                        </tr>
+                        <tr>
+                            <td>Vectify AI</td>
+                            <td>PageIndex</td>
+                            <td>ทั่วไป</td>
+                            <td>อังกฤษ</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td><strong>งานวิจัยนี้</strong></td>
+                            <td><strong>PageIndex + Light KG</strong></td>
+                            <td class="highlight"><strong>กฎหมายอาญา</strong></td>
+                            <td class="highlight"><strong>ไทย</strong></td>
+                            <td class="highlight"><strong>✓</strong></td>
+                            <td class="highlight"><strong>✓</strong></td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <div class="divider">✦ ✦ ✦</div>
+
+            <!-- Appendix -->
+            <section id="appendix" class="chapter">
+                <div class="chapter-number">ภาคผนวก</div>
+                <h2 class="chapter-title">รายละเอียดทางเทคนิคและงบประมาณ</h2>
+
+                <h3>เทคโนโลยีที่ใช้</h3>
+                <p>
+                    <span class="badge">FastAPI</span>
+                    <span class="badge">NestJS</span>
+                    <span class="badge">GPT-4o</span>
+                    <span class="badge">PostgreSQL</span>
+                    <span class="badge">Redis</span>
+                    <span class="badge">Next.js</span>
+                </p>
+
+                <h3>ประมาณการงบประมาณ</h3>
+                <table>
+                    <tr>
+                        <th>รายการ</th>
+                        <th style="text-align: right;">ค่าใช้จ่าย (บาท)</th>
+                    </tr>
+                    <tr>
+                        <td>OpenAI API (พัฒนา)</td>
+                        <td style="text-align: right;">15,000 – 25,000</td>
+                    </tr>
+                    <tr>
+                        <td>OpenAI API (ประเมินผล)</td>
+                        <td style="text-align: right;">10,000 – 15,000</td>
+                    </tr>
+                    <tr>
+                        <td>Cloud Hosting</td>
+                        <td style="text-align: right;">5,000 – 10,000</td>
+                    </tr>
+                    <tr>
+                        <td>ค่าตอบแทนผู้เข้าร่วมวิจัย</td>
+                        <td style="text-align: right;">5,000 – 10,000</td>
+                    </tr>
+                    <tr>
+                        <td>อื่นๆ</td>
+                        <td style="text-align: right;">5,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>รวม</strong></td>
+                        <td style="text-align: right;"><strong>40,000 – 65,000</strong></td>
+                    </tr>
+                </table>
+
+                <h3>การบริหารความเสี่ยง</h3>
+                <ul class="elegant-list">
+                    <li><span class="marker">•</span> <strong>ค่า API เกินงบ</strong> — ใช้ GPT-4o-mini ในการพัฒนา, Cache ผลลัพธ์</li>
+                    <li><span class="marker">•</span> <strong>ผู้เชี่ยวชาญไม่ว่าง</strong> — ติดต่อล่วงหน้า, มีรายชื่อสำรอง</li>
+                    <li><span class="marker">•</span> <strong>คุณภาพ Thai NLP</strong> — ปรับแต่ง Prompt อย่างละเอียด, ทดสอบอย่างครอบคลุม</li>
+                    <li><span class="marker">•</span> <strong>เวลาไม่พอ</strong> — มีเวลาสำรองในแต่ละระยะ</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            ❧<br><br>
+            แผนวิทยานิพนธ์ปริญญาโท<br>
+            มกราคม 2568
+        </footer>
+    </div>
+    </div>
+</body>
+</html>
